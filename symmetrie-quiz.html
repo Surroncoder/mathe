@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symmetrie von Funktionen</title>
+<meta name="claude:search" content="Interaktives Quiz zur Symmetrie von Funktionen: Achsensymmetrie zur y-Achse und Punktsymmetrie zum Ursprung. Man liest Graphen, untersucht Terme, rechnet mit f(−x) und beurteilt Aussagen als richtig oder falsch; nach jeder Antwort zeigt ein Koordinatensystem den gespiegelten Punkt. Übungsblatt für das Gymnasium mit Auswertung und Regelübersicht.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0f24);--ink:light-dark(#0f1530,#e8ebff);--mut:light-dark(#525a7a,#9aa3cc);
+--band:light-dark(#2340e0,#1b2b9e);--soft:light-dark(#eef1ff,#151b3d);--line:light-dark(#d6dcf6,#2a3366);
+--card:light-dark(#ffffff,#10163a);--acc:#ff4f6d;--cur:light-dark(#2340e0,#8fa3ff);
+--ok:light-dark(#0b7a45,#45d98c);--okbg:light-dark(#e6f7ee,#0f2f1f);--bad:light-dark(#c81e3a,#ff7088);--badbg:light-dark(#fdeaee,#36111e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.term,.f{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+header.band{background:var(--band);color:#fff;padding-bottom:120px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:600;margin:0 0 10px}
+header p{margin:0;opacity:.92;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;min-height:44px;padding:0 16px;font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:#fff;color:#1b2b9e;border-color:#fff}
+.chips .mix{margin-left:auto}
+.prog{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 8px;font-size:15px}
+.track{height:8px;background:rgba(255,255,255,.22);border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--acc);transition:width .3s}
+main.band{padding-top:0}
+#quiz{margin-top:-96px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 50px -24px rgba(10,20,80,.4);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);padding:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}.fig{max-width:400px;margin:0 auto;width:100%}}
+.fig svg{width:100%;height:auto;display:block;background:var(--soft);border-radius:12px}
+svg .grid line{stroke:var(--line);stroke-width:1}
+svg .ax{stroke:var(--ink);stroke-width:1.5;fill:var(--ink)}
+svg .tk{fill:var(--mut);font:12px Inter,sans-serif}
+svg .cv{fill:none;stroke:var(--cur);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+svg .ml{stroke:var(--acc);stroke-width:2.5;stroke-dasharray:8 6}
+svg .dl{stroke:var(--acc);stroke-width:1.8;stroke-dasharray:4 4}
+svg .pd{fill:var(--acc);stroke:var(--card);stroke-width:2}
+svg .ho{fill:var(--card);stroke:var(--acc);stroke-width:2.5}
+svg .cz{fill:var(--card);stroke:var(--acc);stroke-width:3}
+svg .pl{fill:var(--ink);font:600 14px "Space Grotesk",sans-serif;paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round}
+svg .wt rect{fill:var(--card);stroke:var(--line)}
+svg .wt text{fill:var(--mut);font:500 13px Inter,sans-serif}
+.cat{margin:0 0 6px;color:var(--cur);font-weight:600;font-size:14px}
+.qa h2{font-size:clamp(20px,2.4vw,26px);line-height:1.25;margin:0 0 14px;font-weight:600}
+.term{font-size:clamp(22px,3vw,30px);margin:0 0 18px;padding:8px 16px;background:var(--soft);border-radius:10px;display:inline-block}
+sup{font-size:.62em;line-height:0}
+.opts{display:grid;gap:10px}
+.op{display:flex;gap:12px;align-items:center;text-align:left;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:500 16px Inter,system-ui,sans-serif;cursor:pointer}
+.op b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:14px}
+.op:hover:not(:disabled){border-color:var(--cur)}
+.op:disabled{cursor:default;opacity:1}
+.op.ok{border-color:var(--ok);background:var(--okbg)}.op.ok b{background:var(--ok);color:var(--card)}
+.op.bad{border-color:var(--bad);background:var(--badbg)}.op.bad b{background:var(--bad);color:var(--card)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.inp{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.inp label{font-weight:600;font-size:18px}
+.inp input{font:500 18px Inter,system-ui,sans-serif;min-height:48px;width:150px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.hint{flex-basis:100%;color:var(--bad);font-size:14px;min-height:1em}
+.nav{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.nav button,.inp button{min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--band);background:var(--band);color:#fff;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+.nav .ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.nav button:disabled,.inp button:disabled{opacity:.4;cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px}
+.fb.ok{background:var(--okbg)}.fb.ok strong{color:var(--ok)}
+.fb.bad{background:var(--badbg)}.fb.bad strong{color:var(--bad)}
+.fb p{margin:6px 0 0}
+.big{font-size:clamp(64px,10vw,104px);line-height:1;margin:6px 0 12px;font-weight:600}
+.big small{font-size:.38em;color:var(--mut)}
+.bars .row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:12px;align-items:center;padding:8px 0}
+.bars .track{background:var(--soft);height:12px}.bars i{background:var(--cur)}
+.bars b{text-align:right}
+h2.sec{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 24px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.rule{background:var(--soft);border-radius:16px;padding:20px;display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:start}
+.rule svg{width:100%;height:auto;display:block;background:var(--card);border-radius:10px}
+.rule h3{margin:0 0 4px;font-size:21px;line-height:1.2}
+.rule p{margin:8px 0 0}
+.f{font-size:26px;color:var(--cur);margin:4px 0 0!important}
+@media(max-width:520px){.rule{grid-template-columns:minmax(0,1fr)}.rule .mini{max-width:240px}}
+h3.sub{font-size:22px;margin:40px 0 14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.steps li{border:2px solid var(--line);border-radius:14px;padding:16px}
+.steps b{display:block;font:600 19px "Space Grotesk",sans-serif;margin-bottom:4px}
+.warn{margin-top:20px;padding:16px 20px;border-radius:14px;background:var(--badbg);max-width:860px}
+footer{color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="in">
+  <h1>Symmetrie von Funktionen</h1>
+  <p>Achsensymmetrie zur y-Achse und Punktsymmetrie zum Ursprung: Graphen lesen, Terme untersuchen, rechnen. Nach jeder Antwort zeigt der Graph, wie die Spiegelung funktioniert.</p>
+  <div class="chips" id="chips"></div>
+  <div class="prog"><span id="pos"></span><span id="sc"></span></div>
+  <div class="track"><i id="bar" style="width:0"></i></div>
+ </div>
+</header>
+<main class="band"><div class="in" id="quiz"></div></main>
+
+<section class="band" id="regeln">
+ <div class="in">
+  <h2 class="sec">Das Wichtigste</h2>
+  <div class="two">
+   <article class="rule">
+    <div class="mini" data-k="y"></div>
+    <div>
+     <h3>Achsensymmetrie zur y-Achse</h3>
+     <p class="f">f(−x) = f(x)</p>
+     <p>Spiegelst du den Graphen an der y-Achse, liegt er wieder auf sich selbst. Zu jedem Punkt (x|y) gehört der Partner (−x|y).</p>
+     <p><b>Polynome:</b> nur gerade Exponenten, z.B. x<sup>4</sup> − 3x<sup>2</sup> + 1. Eine Konstante zählt als x<sup>0</sup>, also gerade.</p>
+    </div>
+   </article>
+   <article class="rule">
+    <div class="mini" data-k="o"></div>
+    <div>
+     <h3>Punktsymmetrie zum Ursprung</h3>
+     <p class="f">f(−x) = −f(x)</p>
+     <p>Drehst du den Graphen um 180° um den Ursprung, liegt er wieder auf sich selbst. Zu jedem Punkt (x|y) gehört der Partner (−x|−y).</p>
+     <p><b>Polynome:</b> nur ungerade Exponenten, z.B. x<sup>3</sup> − 2x. Eine Konstante ist hier nicht erlaubt.</p>
+    </div>
+   </article>
+  </div>
+  <h3 class="sub">So prüfst du rechnerisch</h3>
+  <ol class="steps">
+   <li><b>1. −x einsetzen</b>Überall, wo x steht, (−x) schreiben.</li>
+   <li><b>2. Vereinfachen</b>(−x)<sup>gerade</sup> = x<sup>gerade</sup> und (−x)<sup>ungerade</sup> = −x<sup>ungerade</sup>.</li>
+   <li><b>3. Vergleichen</b>Gleich wie f(x): achsensymmetrisch. Genau −f(x): punktsymmetrisch. Sonst: keine der beiden.</li>
+  </ol>
+  <p class="warn"><b>Achtung:</b> Gemischte Exponenten wie bei x<sup>3</sup> + x<sup>2</sup> ergeben keine dieser beiden Symmetrien. Verschobene Graphen können aber zu einer anderen Achse oder einem anderen Punkt symmetrisch sein: (x − 2)<sup>2</sup> zur Geraden x = 2, x<sup>3</sup> + 1 zum Punkt (0|1).</p>
+ </div>
+</section>
+<footer class="band"><div class="in">Tastatur: 1–4 wählt eine Antwort, Enter oder → geht weiter, ← zurück.</div></footer>
+
+<script>
+{
+const T=s=>s.replace(/\^(\d+)/g,'<sup>$1</sup>');
+const S=['Achsensymmetrisch zur y-Achse','Punktsymmetrisch zum Ursprung','Keine dieser beiden Symmetrien'];
+const RF=['Richtig','Falsch'];
+const CAT={g:'Graph lesen',t:'Term untersuchen',r:'Rechnen',w:'Richtig oder falsch'};
+const Q=[
+// Graph lesen
+{c:'g',f:x=>0.2*x**4-1.5*x**2+1,o:S,a:0,m:{t:'y'},x0:2.5,ex:'Spiegelst du an der y-Achse, landet jeder Punkt wieder auf dem Graphen: f(−x) = f(x). Term: f(x) = 0.2x^4 − 1.5x^2 + 1, nur gerade Exponenten.'},
+{c:'g',f:x=>0.15*x**3-1.2*x,o:S,a:1,m:{t:'o'},x0:3.5,ex:'Eine Drehung um 180° um den Ursprung bildet den Graphen auf sich selbst ab: f(−x) = −f(x). Term: f(x) = 0.15x^3 − 1.2x, nur ungerade Exponenten.'},
+{c:'g',f:x=>0.4*(x-1)**2-3,o:S,a:2,m:{t:'ax',a:1},x0:3.5,ex:'Die Parabel ist zwar symmetrisch, aber zur Geraden x = 1 und nicht zur y-Achse. Ihr Scheitel liegt bei S(1|−3).'},
+{c:'g',f:x=>2/x,o:S,a:1,m:{t:'o'},x0:2,ex:'Die Hyperbel f(x) = 2/x: f(−x) = 2/(−x) = −f(x). Die beiden Äste gehen durch eine 180°-Drehung ineinander über.'},
+{c:'g',f:x=>Math.abs(x)-2,o:S,a:0,m:{t:'y'},x0:3,ex:'f(x) = |x| − 2. Der Betrag macht aus −x und x denselben Wert: f(−x) = f(x).'},
+{c:'g',f:x=>0.15*x**3-1.2*x+1.5,o:S,a:2,m:{t:'pt',a:0,b:1.5},x0:3.5,ex:'Vorsicht: Der Graph ist punktsymmetrisch, aber zum Punkt (0|1.5) und nicht zum Ursprung. Term: f(x) = 0.15x^3 − 1.2x + 1.5; die Konstante verschiebt den Graphen nach oben.'},
+{c:'g',f:x=>4/(x*x+1),o:S,a:0,m:{t:'y'},x0:1,ex:'f(x) = 4/(x^2 + 1). Weil (−x)^2 = x^2 ist, gilt f(−x) = f(x).'},
+// Term untersuchen
+{c:'t',term:'f(x) = x^4 − 4x^2',f:x=>x**4-4*x**2,o:S,a:0,m:{t:'y'},x0:2.2,ex:'Nur gerade Exponenten (4 und 2): f(−x) = (−x)^4 − 4(−x)^2 = x^4 − 4x^2 = f(x).'},
+{c:'t',term:'f(x) = −0.1x^5 + x^3 − 2x',f:x=>-0.1*x**5+x**3-2*x,o:S,a:1,m:{t:'o'},x0:2.5,ex:'Nur ungerade Exponenten (5, 3 und 1) → punktsymmetrisch zum Ursprung.'},
+{c:'t',term:'f(x) = x^3 + x^2',f:x=>x**3+x**2,o:S,a:2,m:{t:'no'},x0:1,ex:'Gemischt: x^3 ist ungerade, x^2 gerade. f(−x) = −x^3 + x^2 ist weder f(x) noch −f(x). Beispiel: f(1) = 2, aber f(−1) = 0.'},
+{c:'t',term:'f(x) = 3',f:x=>3,o:S,a:0,m:{t:'y'},x0:2,ex:'Eine Konstante ist 3·x^0, also ein gerader Exponent. Die waagrechte Gerade y = 3 ist achsensymmetrisch zur y-Achse.'},
+{c:'t',term:'f(x) = (x − 2)^2',f:x=>(x-2)**2,o:S,a:2,m:{t:'ax',a:2},x0:3.5,ex:'Zuerst ausmultiplizieren: x^2 − 4x + 4. Gemischte Exponenten → keine der beiden Symmetrien. Die Parabel ist symmetrisch zur Geraden x = 2.'},
+{c:'t',term:'f(x) = x·(x^2 − 4)',f:x=>x**3-4*x,o:S,a:1,m:{t:'o'},x0:1,ex:'Ausmultipliziert: x^3 − 4x. Nur ungerade Exponenten → punktsymmetrisch zum Ursprung.'},
+{c:'t',term:'f(x) = (x^2 + 1)(x^2 − 3)',f:x=>(x*x+1)*(x*x-3),o:S,a:0,m:{t:'y'},x0:1.5,ex:'Ausmultipliziert: x^4 − 2x^2 − 3. Nur gerade Exponenten (die Konstante −3 zählt als x^0) → achsensymmetrisch.'},
+{c:'t',term:'f(x) = x^3 + 1',f:x=>x**3+1,o:S,a:2,m:{t:'pt',a:0,b:1},x0:1.2,ex:'x^3 ist ungerade, die Konstante 1 gerade → gemischt. Der Graph ist punktsymmetrisch zum Punkt (0|1), nicht zum Ursprung.'},
+{c:'t',term:'f(x) = −2x',f:x=>-2*x,o:S,a:1,m:{t:'o'},x0:1.5,ex:'−2x = −2x^1 hat einen ungeraden Exponenten. Jede Gerade durch den Ursprung ist punktsymmetrisch zum Ursprung.'},
+{c:'t',term:'f(x) = 2x + 1',f:x=>2*x+1,o:S,a:2,m:{t:'pt',a:0,b:1},x0:1.5,ex:'Gemischt: 2x ist ungerade, 1 gerade. Die Gerade ist punktsymmetrisch zu jedem ihrer Punkte, z.B. zu (0|1), aber nicht zum Ursprung, weil sie nicht durch ihn geht.'},
+// Rechnen
+{c:'r',q:'Berechne f(−x). Welcher Term ist richtig?',term:'f(x) = x^3 − 2x',o:['−x^3 + 2x','x^3 − 2x','−x^3 − 2x','x^3 + 2x'],a:0,f:x=>x**3-2*x,m:{t:'o'},x0:2,ex:'(−x)^3 = −x^3 und −2·(−x) = +2x. Also f(−x) = −x^3 + 2x = −(x^3 − 2x) = −f(x): punktsymmetrisch.'},
+{c:'r',q:'Setze −x ein und vergleiche. Was gilt?',term:'f(x) = x^4 − 3x^2 + 2',o:['f(−x) = f(x)','f(−x) = −f(x)','Weder noch'],a:0,f:x=>x**4-3*x**2+2,m:{t:'y'},x0:1.5,ex:'(−x)^4 = x^4 und (−x)^2 = x^2, also f(−x) = x^4 − 3x^2 + 2 = f(x): achsensymmetrisch.'},
+{c:'r',q:'Der Graph von f ist achsensymmetrisch zur y-Achse, und es gilt f(3) = −4. Wie gross ist f(−3)?',inp:1,pre:'f(−3) =',a:-4,m:{t:'y'},pts:[[3,-4,'(3|−4)'],[-3,-4,'(−3|−4)']],ex:'Achsensymmetrie: f(−3) = f(3) = −4. Der Punkt (3|−4) wird an der y-Achse auf (−3|−4) gespiegelt.'},
+{c:'r',q:'Der Graph von f ist punktsymmetrisch zum Ursprung, und es gilt f(2) = 5. Wie gross ist f(−2)?',inp:1,pre:'f(−2) =',a:-5,m:{t:'o'},pts:[[2,5,'(2|5)'],[-2,-5,'(−2|−5)']],ex:'Punktsymmetrie: f(−2) = −f(2) = −5. Der Punkt (2|5) geht bei der 180°-Drehung in (−2|−5) über.'},
+{c:'r',q:'f ist punktsymmetrisch zum Ursprung und bei x = 0 definiert. Wie gross ist f(0)?',inp:1,pre:'f(0) =',a:0,f:x=>0.2*x**3-x,m:{t:'o'},pts:[[0,0,'(0|0)']],ex:'Aus f(−0) = −f(0) folgt f(0) = −f(0), also 2·f(0) = 0 und damit f(0) = 0. Der Graph geht durch den Ursprung.'},
+{c:'r',q:'Für welchen Wert von k ist der Graph achsensymmetrisch zur y-Achse?',term:'f(x) = x^4 + k·x^3 − x^2',inp:1,pre:'k =',a:0,f:x=>x**4-x**2,m:{t:'y'},x0:1.2,ex:'k·x^3 hat einen ungeraden Exponenten und muss verschwinden: k = 0. Dann ist f(x) = x^4 − x^2.'},
+{c:'r',q:'Der Punkt P(1.5|−2) liegt auf dem Graphen einer Funktion, die punktsymmetrisch zum Ursprung ist. Welcher Punkt liegt sicher auch darauf?',o:['(−1.5|2)','(−1.5|−2)','(1.5|2)','(−2|1.5)'],a:0,m:{t:'o'},pts:[[1.5,-2,'P'],[-1.5,2,'(−1.5|2)']],ex:'Bei Punktsymmetrie zum Ursprung wechseln beide Koordinaten das Vorzeichen: (x|y) → (−x|−y).'},
+{c:'r',q:'Bei welchem x liegt die Symmetrieachse dieser Parabel?',term:'f(x) = x^2 − 6x + 5',inp:1,pre:'x =',a:3,f:x=>x*x-6*x+5,m:{t:'ax',a:3},x0:4.5,ex:'Nullstellen: x^2 − 6x + 5 = (x − 1)(x − 5), also x = 1 und x = 5. Die Symmetrieachse liegt genau in der Mitte: x = 3.'},
+{c:'r',q:'Zu welchem Punkt ist der Graph punktsymmetrisch?',term:'f(x) = x^3 + 2',o:['(0|2)','(0|0)','(2|0)','(0|−2)'],a:0,f:x=>x**3+2,m:{t:'pt',a:0,b:2},x0:1.2,ex:'Der Graph von x^3 ist punktsymmetrisch zum Ursprung. Die +2 schiebt ihn um 2 nach oben, das Symmetriezentrum also nach (0|2).'},
+{c:'r',q:'Welche Funktion ist achsensymmetrisch zur y-Achse?',o:['f(x) = x^4 + x','f(x) = (x + 1)^2','f(x) = x^2·(x^2 − 4)','f(x) = x^3 − x^2'],a:2,f:x=>x*x*(x*x-4),m:{t:'y'},x0:2.2,ex:'x^2·(x^2 − 4) = x^4 − 4x^2: nur gerade Exponenten (Graph). (x + 1)^2 = x^2 + 2x + 1 ist gemischt.'},
+{c:'r',q:'Welche Funktion ist punktsymmetrisch zum Ursprung?',o:['f(x) = x^3 + 1','f(x) = x^3 + x','f(x) = x^4 − x','f(x) = (x − 1)^3'],a:1,f:x=>x**3+x,m:{t:'o'},x0:1,ex:'x^3 + x hat nur ungerade Exponenten (Graph). Bei x^3 + 1 stört die Konstante, und (x − 1)^3 ergibt ausmultipliziert auch x^2 und eine Konstante.'},
+// Richtig oder falsch
+{c:'w',q:'Jede Funktion ist entweder achsensymmetrisch zur y-Achse oder punktsymmetrisch zum Ursprung.',o:RF,a:1,f:x=>x**3+x**2,m:{t:'no'},x0:1,ex:'Falsch. Die meisten Funktionen haben keine der beiden Symmetrien, z.B. f(x) = x^3 + x^2 (Graph).'},
+{c:'w',q:'Die Funktion f(x) = 0 ist sowohl achsensymmetrisch zur y-Achse als auch punktsymmetrisch zum Ursprung.',o:RF,a:0,f:x=>0,m:{t:'o'},x0:2,ex:'Richtig. f(−x) = 0 = f(x) und f(−x) = 0 = −f(x). Sie ist sogar die einzige Funktion mit beiden Eigenschaften.'},
+{c:'w',q:'Ein Graph, der achsensymmetrisch zur y-Achse ist, muss durch den Ursprung gehen.',o:RF,a:1,f:x=>0.5*x*x+1,m:{t:'y'},x0:2,ex:'Falsch. f(x) = 0.5x^2 + 1 ist achsensymmetrisch und schneidet die y-Achse bei 1.'},
+{c:'w',q:'Ein Graph, der punktsymmetrisch zum Ursprung ist und bei x = 0 definiert ist, geht durch den Ursprung.',o:RF,a:0,f:x=>0.2*x**3,m:{t:'o'},x0:2.5,ex:'Richtig. Aus f(0) = −f(0) folgt f(0) = 0.'},
+{c:'w',q:'Der Graph einer Funktion kann nicht achsensymmetrisch zur x-Achse sein, ausser bei f(x) = 0.',o:RF,a:0,par:t=>[0.3*t*t-3,t],ex:'Richtig. Mit (a|b) läge auch (a|−b) auf dem Graphen: zwei y-Werte zum gleichen x. Das ist keine Funktion mehr, wie die liegende Parabel im Bild.'},
+{c:'w',q:'Punktsymmetrie zum Ursprung bedeutet: Dreht man den Graphen um 180° um den Ursprung, liegt er wieder auf sich selbst.',o:RF,a:0,f:x=>0.15*x**3-1.2*x,m:{t:'o'},x0:3.5,ex:'Richtig. Die Drehung um 180° bildet (x|y) auf (−x|−y) ab, genau das verlangt f(−x) = −f(x).'},
+{c:'w',q:'Hat ein Polynom nur gerade Exponenten (eine Konstante mitgezählt), so ist sein Graph achsensymmetrisch zur y-Achse.',o:RF,a:0,f:x=>-0.25*x**4+2*x*x-1,m:{t:'y'},x0:2.5,ex:'Richtig. Für gerade n gilt (−x)^n = x^n, darum ändert sich beim Einsetzen von −x nichts. Im Bild: −0.25x^4 + 2x^2 − 1.'},
+{c:'w',q:'Die Summe zweier Funktionen, die punktsymmetrisch zum Ursprung sind, ist wieder punktsymmetrisch zum Ursprung.',o:RF,a:0,f:x=>0.1*x**3+x,m:{t:'o'},x0:2,ex:'Richtig. (f + g)(−x) = f(−x) + g(−x) = −f(x) − g(x) = −(f + g)(x). Im Bild: 0.1x^3 + x.'},
+{c:'w',q:'Das Produkt zweier Funktionen, die punktsymmetrisch zum Ursprung sind, ist wieder punktsymmetrisch zum Ursprung.',o:RF,a:1,f:x=>0.5*x*x,m:{t:'y'},x0:2,ex:'Falsch. (f·g)(−x) = (−f(x))·(−g(x)) = f(x)·g(x). Das Produkt ist achsensymmetrisch, z.B. x · 0.5x = 0.5x^2.'}
+];
+Q.forEach(q=>{if(!q.q)q.q=q.c=='g'?'Welche Symmetrie hat dieser Graph?':'Welche Symmetrie hat der Graph von f?'});
+
+// ---------- plotting ----------
+const R=6.4,N=320,K=N/2/R;
+const X=x=>+(N/2+x*K).toFixed(1),Y=y=>+(N/2-y*K).toFixed(1);
+let grid='';
+for(let i=-6;i<=6;i++){if(!i)continue;grid+=`<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="${N}"/><line x1="0" y1="${Y(i)}" x2="${N}" y2="${Y(i)}"/>`}
+let axes=`<line class="ax" x1="4" y1="${N/2}" x2="${N-6}" y2="${N/2}"/><line class="ax" x1="${N/2}" y1="${N-4}" x2="${N/2}" y2="6"/><path class="ax" d="M${N-2} ${N/2}l-9 -5v10z M${N/2} 2l-5 9h10z"/><text class="tk" x="${N-14}" y="${N/2+18}">x</text><text class="tk" x="${N/2+9}" y="14">y</text>`;
+for(const i of [-4,-2,2,4]){axes+=`<text class="tk" x="${X(i)}" y="${N/2+16}" text-anchor="middle">${i<0?'−'+(-i):i}</text><text class="tk" x="${N/2-7}" y="${Y(i)+4}" text-anchor="end">${i<0?'−'+(-i):i}</text>`}
+let uid=0;
+function curve(f){let d='',pen=false,prev=null;for(let x=-R-.2;x<=R+.2;x+=.02){const y=f(x);const bad=!isFinite(y)||Math.abs(y)>9||(prev!==null&&Math.abs(y-prev)>6);prev=isFinite(y)?y:null;if(bad){pen=false;continue}d+=(pen?'L':'M')+X(x)+' '+Y(y);pen=true}return d}
+function param(p){let d='';for(let t=-7;t<=7;t+=.05){const[x,y]=p(t);d+=(d?'L':'M')+X(x)+' '+Y(y)}return d}
+function helper(q){
+ const m=q.m;if(!m)return'';
+ const dot=(p,l,h)=>`<circle class="${h?'ho':'pd'}" cx="${X(p[0])}" cy="${Y(p[1])}" r="5.5"/>`+(l?`<text class="pl" x="${X(p[0])+(p[0]>=0?9:-9)}" y="${Y(p[1])+(p[1]>5?18:-9)}" text-anchor="${p[0]>=0?'start':'end'}">${l}</text>`:'');
+ const dash=(a,b)=>`<line class="dl" x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}"/>`;
+ const vline=a=>`<line class="ml" x1="${X(a)}" y1="0" x2="${X(a)}" y2="${N}"/>`;
+ const ctr=(a,b)=>`<circle class="cz" cx="${X(a)}" cy="${Y(b)}" r="7"/>`;
+ let s='',P=null,B=null,lp='P',lb='P′';
+ if(q.pts){P=q.pts[0];B=q.pts[1]||null;lp=P[2];lb=B&&B[2]}
+ else if(q.f){const x0=q.x0;P=[x0,q.f(x0)];
+  if(m.t=='y'||m.t=='o')B=[-x0,q.f(-x0)];
+  if(m.t=='ax'||m.t=='pt')B=[2*m.a-x0,q.f(2*m.a-x0)]}
+ if(m.t=='y')s+=vline(0);
+ if(m.t=='ax')s+=vline(m.a)+`<text class="pl" x="${X(m.a)+7}" y="20">x = ${m.a}</text>`;
+ if(m.t=='o')s+=ctr(0,0);
+ if(m.t=='pt')s+=ctr(m.a,m.b);
+ if(m.t=='no'&&P){const b1=[-P[0],P[1]],b2=[-P[0],-P[1]];return s+dash(P,b1)+dash(P,b2)+dot(b1,'?',1)+dot(b2,'?',1)+dot(P,'P')}
+ if(P&&B)s+=dash(P,B);
+ if(B)s+=dot(B,lb);
+ if(P)s+=dot(P,lp);
+ return s}
+function plot(q,show){
+ const id='c'+(++uid),has=q.f||q.par||q.pts;
+ let s=`<svg viewBox="0 0 ${N} ${N}" role="img" aria-label="Koordinatensystem${show&&has?' mit Graph':''}"><defs><clipPath id="${id}"><rect width="${N}" height="${N}"/></clipPath></defs><g class="grid">${grid}</g>${axes}<g clip-path="url(#${id})">`;
+ if(show){if(q.f)s+=`<path class="cv" d="${curve(q.f)}"/>`;if(q.par)s+=`<path class="cv" d="${param(q.par)}"/>`;s+=helper(q)}
+ else if(has)s+=`<g class="wt"><rect x="${N/2-118}" y="${N-62}" width="236" height="34" rx="17"/><text x="${N/2}" y="${N-40}" text-anchor="middle">Das Bild erscheint nach der Antwort</text></g>`;
+ return s+'</g></svg>'}
+
+// ---------- quiz ----------
+let st={cat:'all',order:[],res:[],i:0};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>String(n).replace('-','−');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(cat,ids){st={cat,order:ids||shuffle(Q.map((q,i)=>i).filter(i=>cat=='all'||Q[i].c==cat)),res:[],i:0};render()}
+function chips(){
+ const n=c=>c=='all'?Q.length:Q.filter(q=>q.c==c).length;
+ $('chips').innerHTML=[['all','Alle'],...Object.entries(CAT)].map(([c,l])=>`<button data-c="${c}" aria-pressed="${st.cat==c}">${l} (${n(c)})</button>`).join('')+'<button class="mix" id="mix">Neu mischen</button>';
+}
+function stats(){
+ const n=st.order.length,done=st.res.filter(Boolean),ok=done.filter(r=>r.ok).length;
+ $('pos').textContent=st.i>=n?'Runde beendet':`Frage ${st.i+1} von ${n}`;
+ $('sc').textContent=`${ok} richtig · ${done.length-ok} falsch`;
+ $('bar').style.width=(n?done.length/n*100:0)+'%';
+}
+function render(){
+ chips();stats();
+ const box=$('quiz');
+ if(st.i>=st.order.length){box.innerHTML=endView();return}
+ const q=Q[st.order[st.i]],r=st.res[st.i],done=!!r;
+ let opts;
+ if(q.inp)opts=`<form id="frm" class="inp"><label for="ans">${q.pre||'Antwort'}</label><input id="ans" autocomplete="off" placeholder="z.B. −2" ${done?`disabled value="${esc(r.v)}"`:''}><button ${done?'disabled':''}>Prüfen</button><span class="hint" id="hint"></span></form>`;
+ else opts='<div class="opts">'+q.o.map((o,k)=>{let c='';if(done){if(k==q.a)c='ok';else if(k==r.v)c='bad'}return`<button class="op ${c}" data-k="${k}" ${done?'disabled':''}><b>${'ABCD'[k]}</b><span>${T(o)}</span></button>`}).join('')+'</div>';
+ const fb=done?`<div class="fb ${r.ok?'ok':'bad'}" role="status"><strong>${r.ok?'Richtig!':'Leider falsch.'+(q.inp?' Richtig ist '+fmt(q.a)+'.':'')}</strong><p>${T(q.ex)}</p></div>`:'';
+ const last=st.i==st.order.length-1;
+ box.innerHTML=`<div class="card"><div class="fig">${plot(q,q.c=='g'||done)}</div><div class="qa"><p class="cat">${CAT[q.c]}</p><h2>${T(q.q)}</h2>${q.term?`<p class="term">${T(q.term)}</p>`:''}${opts}${fb}<div class="nav"><button id="back" class="ghost" ${st.i?'':'disabled'}>Zurück</button><button id="next" ${done?'':'disabled'}>${last?'Zur Auswertung':'Weiter'}</button></div></div></div>`;
+ if(done)$('next').focus({preventScroll:true});
+}
+function endView(){
+ const n=st.order.length,ok=st.res.filter(r=>r&&r.ok).length,p=ok/n;
+ const msg=p>=.9?'Hervorragend, die Symmetrie sitzt.':p>=.7?'Gut gemacht. Schau dir die Fehler noch einmal an.':p>=.5?'Solide Basis. Lies die Regeln unten und übe die Fehler.':'Lies zuerst die Regeln unten durch und versuch es dann nochmals.';
+ const rows=Object.keys(CAT).map(c=>{const ix=st.order.map((_,i)=>i).filter(i=>Q[st.order[i]].c==c);if(!ix.length)return'';const k=ix.filter(i=>st.res[i]&&st.res[i].ok).length;return`<div class="row"><span>${CAT[c]}</span><div class="track"><i style="width:${k/ix.length*100}%"></i></div><b>${k}/${ix.length}</b></div>`}).join('');
+ const w=st.order.filter((_,i)=>!(st.res[i]&&st.res[i].ok)).length;
+ return`<div class="card"><div><p class="cat">Auswertung</p><p class="big">${ok}<small> / ${n}</small></p><h2>${msg}</h2></div><div><div class="bars">${rows}</div><div class="nav">${w?`<button id="retry">${w} Fehler nochmals üben</button>`:''}<button id="again" class="${w?'ghost':''}">Neue Runde</button></div></div></div>`;
+}
+function answer(v,ok){st.res[st.i]={v,ok};render()}
+function go(d){st.i=Math.max(0,st.i+d);render();$('quiz').scrollIntoView({block:'nearest'})}
+
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='mix')start(st.cat);else start(b.dataset.c)});
+$('quiz').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.classList.contains('op')){const k=+b.dataset.k;answer(k,k==Q[st.order[st.i]].a)}
+ else if(b.id=='next')go(1);
+ else if(b.id=='back')go(-1);
+ else if(b.id=='again')start(st.cat);
+ else if(b.id=='retry')start(st.cat,shuffle(st.order.filter((_,i)=>!(st.res[i]&&st.res[i].ok))));
+});
+$('quiz').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=$('ans').value.trim();
+ const n=parseFloat(v.replace(/[−–]/g,'-').replace(',','.').replace(/\s/g,''));
+ if(!v||isNaN(n)){$('hint').textContent='Bitte eine Zahl eingeben.';return}
+ answer(v,Math.abs(n-Q[st.order[st.i]].a)<1e-9);
+});
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ const tg=e.target.tagName;if(tg=='INPUT'||(tg=='BUTTON'&&e.key=='Enter'))return;
+ if(st.i>=st.order.length)return;
+ const q=Q[st.order[st.i]],r=st.res[st.i];
+ const k=Math.max('1234'.indexOf(e.key),'abcd'.indexOf(e.key.toLowerCase()));
+ if(!r&&!q.inp&&k>=0&&k<q.o.length){answer(k,k==q.a)}
+ else if(r&&(e.key=='Enter'||e.key=='ArrowRight')){e.preventDefault();go(1)}
+ else if(e.key=='ArrowLeft'&&st.i>0)go(-1);
+});
+
+const TH={y:{f:x=>0.5*x*x-3,m:{t:'y'},x0:3},o:{f:x=>0.15*x**3-1.2*x,m:{t:'o'},x0:3.5}};
+document.querySelectorAll('.mini').forEach(el=>{el.innerHTML=plot(TH[el.dataset.k],true)});
+
+window.claude?.hot?.snapshot?.(()=>st);
+const boot=d=>{if(d&&Array.isArray(d.order)&&d.order.length&&d.order.every(i=>Q[i])){st=d;render()}else start('all')};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
